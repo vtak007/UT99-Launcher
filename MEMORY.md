@@ -21,6 +21,19 @@ See `CLAUDE.md` for the full launch sequence and implementation notes.
   `DetectHiddenWindows, On` near the top of `UT_Launcher.ahk`. Confirmed via
   live `EnumWindows`/`WinExist` testing against orphaned processes before
   and after the fix.
+- **"No matching MSFT_NetAdapterAdvancedPropertySettingData objects" warnings
+  from `Set-I226VProfile.ps1`.** The Windows 26H2 feature upgrade (2026-11-04,
+  Kernel-PnP event 440 "migrated from previous OS installation") left the
+  I226-V on Intel's Windows 11 `e2fn.inf` 2.1.5.10, which exposes only 21
+  advanced properties. 10 profile entries don't exist in it: DMA Coalescing,
+  Enable PME, Log Link State Event, Receive Buffers, Transmit Buffers,
+  Selective Suspend, Selective Suspend Idle Timeout, Wait for Link, Wake from
+  S0ix on Magic Packet, Wake on Link Settings. Confirmed from the INF's
+  `Ndi\Params` and by string-searching `e2fn.sys` (no `*ReceiveBuffers` /
+  `*TransmitBuffers`; known keywords like `*FlowControl` do appear), so the
+  leftover `*ReceiveBuffers`/`*TransmitBuffers = 1024` registry values are
+  ignored and buffer sizes are fixed internally. Intel's `e2f.inf` (NDIS68 /
+  Windows 10 package) is reported to still expose buffers — not verified here.
 
 ## RULED-OUT THEORIES
 
@@ -58,6 +71,10 @@ See `CLAUDE.md` for the full launch sequence and implementation notes.
 
 ## CHANGE LOG
 
+- 2026-11-30 — `Set-I226VProfile.ps1`: `Set-NicAdvancedProfile` now skips
+  advanced properties the installed NIC driver doesn't expose instead of
+  warning on each (10 missing after the 26H2 driver change). Tested working.
+  Branch `fix/skip-unsupported-nic-properties`.
 - 2026-10-31 — Removed orphaned `favorites_tab.png` (leftover from the
   abandoned Favorites-tab `ImageSearch` navigation) and corrected the stale
   step 4 in `UT_Launcher.ahk`'s header comment, which still described
