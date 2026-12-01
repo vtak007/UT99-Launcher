@@ -71,6 +71,10 @@ See `CLAUDE.md` for the full launch sequence and implementation notes.
 
 ## CHANGE LOG
 
+- 2026-11-30 — Balanced profile: `ARP Offload` / `NS Offload` set to
+  `Enabled` in `Get-BalancedProfile`. The table said `Disabled` but
+  `Set-NicPowerProfileBalanced` re-enabled both, so the effective state was
+  already `Enabled`; no behaviour change. Branch `fix/balanced-arp-ns-offload`.
 - 2026-11-30 — `Set-I226VProfile.ps1`: `Set-NicAdvancedProfile` now skips
   advanced properties the installed NIC driver doesn't expose instead of
   warning on each (10 missing after the 26H2 driver change). Tested working.
