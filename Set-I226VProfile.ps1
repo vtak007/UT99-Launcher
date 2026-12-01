@@ -355,7 +355,7 @@ function Get-BalancedProfile {
     param([string]$AdapterName)
 
     return @{
-        "ARP Offload"                       = "Disabled"
+        "ARP Offload"                       = "Enabled"
         "DMA Coalescing"                    = "Disabled"
         "Enable PME"                        = "Enabled"
         "Energy Efficient Ethernet"         = "Off"
@@ -367,7 +367,7 @@ function Get-BalancedProfile {
         "Large Send Offload V2 (IPv4)"      = "Disabled"
         "Large Send Offload V2 (IPv6)"      = "Disabled"
         "Log Link State Event"              = "Enabled"
-        "NS Offload"                        = "Disabled"
+        "NS Offload"                        = "Enabled"
         "Packet Priority & VLAN"            = "Packet Priority & VLAN Disabled"
         "Receive Buffers"                   = "1024"        
         "Selective Suspend"                 = "Disabled"
