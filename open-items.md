@@ -7,8 +7,6 @@
 | 1 | NIC drops during large downloads | Open — waiting on your download test |
 | 2 | Balanced profile ARP/NS Offload conflict | Waiting on your choice |
 | 3 | e2fn driver lacks 10 profile properties | Accepted |
-| 4 | Push `main` | Ready — waiting on your go-ahead |
-| 5 | Delete branch `fix/skip-unsupported-nic-properties` | Ready — after push |
 
 ## VERIFY
 
@@ -32,5 +30,4 @@ None.
 
 ## Git Actions Outstanding
 
-4. Push `main` to `origin`.
-5. Delete local branch `fix/skip-unsupported-nic-properties` (and remote, if pushed).
+None.
