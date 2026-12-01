@@ -12,7 +12,7 @@ Before launching UT, the script applies a series of system optimizations to mini
 
 1. **Disable Nagle's Algorithm** — reduces network latency by disabling `TcpAckFrequency` and `TCPNoDelay` on all TCP interfaces.
 2. **Close all application windows** — stops the Dropbox service (`DbxSvc`) first, then force-kills PhraseExpress and all Dropbox processes via `taskkill`, then gracefully closes all visible app windows (with a safelist of protected system processes), then force-kills anything still open.
-3. **Ethernet adapter optimization** — enables optimal properties for the ethernet adapter for gaming.
+3. **Ethernet adapter optimization** — enables optimal properties for the ethernet adapter for gaming. Properties the installed NIC driver doesn't expose (e.g. Receive/Transmit Buffers on Intel's Windows 11 `e2fn` driver) are skipped with a grey note instead of a warning.
 4. **Switch to Ultimate Performance power plan** — eliminates micro-latencies and frame-time stutters.
 5. **Enable Windows Game Mode** — sets `AutoGameModeEnabled=1` in the registry so Windows prioritizes UT over background workloads (see [Why Game Mode](#why-game-mode)).
 6. **Launch One-Click Dodge script** — starts `UT99_OneClickDodge.ahk` alongside UT; inherits the elevated token so no second UAC prompt is needed.

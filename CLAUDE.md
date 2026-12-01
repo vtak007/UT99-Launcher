@@ -5,6 +5,7 @@
 | File | Purpose |
 |---|---|
 | `UT_Launcher.ahk` | Main AutoHotkey script — launches and configures Unreal Tournament |
+| `Set-I226VProfile.ps1` | Intel I226-V NIC profile tuner (Gaming/Balanced/Everyday); run by `RunProfileScript()` with choice `1` at launch and `2` at Shutdown |
 | `SoundVolumeView.exe` | NirSoft utility — switches the default playback device. **Not tracked in this repo**; download from [NirSoft](https://www.nirsoft.net/utils/sound_volume_view.html) and place next to `UT_Launcher.ahk` |
 | `README.md` | Project readme — describes all optimizations and features |
 
@@ -132,6 +133,9 @@ Targets are **Command-Line Friendly IDs**, not plain names, because duplicate `H
 
 ### RestoreApps() — relaunch PhraseExpress and Dropbox after UT exits
 `RestoreApps()` is called after all cleanup steps complete. It runs `net start DbxSvc` (wrapped in `cmd.exe /c`) to restart the Dropbox service, then uses `Run` to launch PhraseExpress (`C:\Program Files (x86)\PhraseExpress\phraseexpress.exe`) and Dropbox (`C:\Program Files (x86)\Dropbox\Client\Dropbox.exe /home`). DbxSvc must be started before Dropbox.exe or the service will respawn its own instance and conflict.
+
+### NIC profile skips properties the driver doesn't expose
+`Set-NicAdvancedProfile` in `Set-I226VProfile.ps1` reads the adapter's supported `DisplayName`s once and skips any profile entry not in that list (grey "skipped" line + summary count). `Set-NetAdapterAdvancedProperty` on a missing name throws "No matching MSFT_NetAdapterAdvancedPropertySettingData objects found by CIM query". The profile tables intentionally keep all entries so they apply again if a driver that exposes them (Intel `e2f` / NDIS68) is installed. Profile `DisplayName`s must match the driver's strings exactly — check with `Get-NetAdapterAdvancedProperty -Name Ethernet` after any driver change.
 
 ### PowerShell scripts written to temp files
 `EnableNaglesAlgorithm()` and `DisableNaglesAlgorithm()` write a `.ps1` to `%TEMP%`, run it with `RunWait ... Hide`, then delete it. This avoids needing a separate file on disk.

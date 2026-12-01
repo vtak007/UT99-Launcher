@@ -45,8 +45,23 @@ function Set-NicAdvancedProfile {
 
     Write-Host "`nApplying advanced properties to '$AdapterName'..." -ForegroundColor Green
 
+    # Only set properties the installed driver actually exposes. Driver updates
+    # (e.g. Intel e2fn on Windows 11) can drop properties such as Receive/Transmit
+    # Buffers; setting a missing DisplayName throws a CIM "No matching objects" error.
+    $supported = @(
+        Get-NetAdapterAdvancedProperty -Name $AdapterName -ErrorAction SilentlyContinue |
+            ForEach-Object { $_.DisplayName }
+    )
+    $skipped = 0
+
     foreach ($key in $ProfileTable.Keys) {
         $value = $ProfileTable[$key]
+
+        if ($supported -notcontains $key) {
+            Write-Host ("  -- {0} skipped (not supported by current driver)" -f $key) -ForegroundColor DarkGray
+            $skipped++
+            continue
+        }
 
         Write-Host ("  -> {0} = {1}" -f $key, $value) -ForegroundColor Yellow
 
@@ -61,6 +76,10 @@ function Set-NicAdvancedProfile {
         catch {
             Write-Warning "    Failed to set '$key' to '$value'. $($_.Exception.Message)"
         }
+    }
+
+    if ($skipped -gt 0) {
+        Write-Host ("  {0} propert{1} skipped (not exposed by the installed driver)." -f $skipped, $(if ($skipped -eq 1) { "y" } else { "ies" })) -ForegroundColor DarkGray
     }
 }
 
